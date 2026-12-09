@@ -32,7 +32,7 @@ function useChristmas() {
   return label
 }
 
-const BUDGETS = [30, 60, 100, 200, 600]
+const BUDGETS = [50, 100, 300, 1000]
 
 export default function App() {
   const res = useReservations()
@@ -291,7 +291,7 @@ export default function App() {
                     aria-pressed={budget === b}
                     onClick={() => setBudget(b)}
                   >
-                    Até {b} €
+                    Até {b.toLocaleString('pt-PT')} €
                   </button>
                 ))}
               </div>
