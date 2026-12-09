@@ -121,13 +121,13 @@ export const forMe: Gift[] = [
     title: 'Fita de LEDs para o quarto',
     short: 'Luz colorida, controlada pelo telemóvel.',
     why: 'Para dar outro ambiente ao quarto à noite. Com esta mudo as cores pelo telemóvel.',
-    buy: ['Govee Tiras LED WiFi 5M RGBIC (H618A), controlável pela app, Alexa ou Google.'],
-    priceLabel: '≈ 27 €',
+    buy: ['Fita LED Govee RGBIC com controlo por segmentos, a do link.'],
+    priceLabel: '≈ 20–30 €',
     price: 27,
     where: [
       {
         label: 'Comprar na Amazon',
-        url: 'https://www.amazon.es/Govee-Inteligente-Segmentado-Habitaci%C3%B3n-Dormitorio/dp/B09CSXL7PK',
+        url: 'https://www.amazon.es/-/en/Govee-Segment-Control-Millions-Bedroom/dp/B0BWDT7C4Y?th=1',
       },
     ],
     spot: { x: 472, y: 122 },
