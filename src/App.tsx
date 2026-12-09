@@ -81,7 +81,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [say])
 
-  const top = useMemo(() => gifts.filter((g) => g.top).sort((a, b) => (a.top ?? 0) - (b.top ?? 0)), [])
+  const top = useMemo(() => allGifts.filter((g) => g.top).sort((a, b) => (a.top ?? 0) - (b.top ?? 0)), [])
   const rest = useMemo(
     () =>
       gifts
@@ -315,7 +315,7 @@ export default function App() {
             <p>Nem tudo tem de ser para o carro.</p>
           </div>
           <Garland
-            gifts={extras}
+            gifts={extras.filter((g) => !g.top)}
             isReserved={isReserved}
             isMine={isMine}
             budget={budget}
