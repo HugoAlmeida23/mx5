@@ -97,6 +97,11 @@ button {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #ffffff12;
 }
+.bar-note {
+  color: var(--amber);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -224,6 +229,7 @@ button {
 }
 h1 {
   max-width: 13.5ch;
+  font-size: clamp(3.4rem, 1.6rem + 8vw, 8.5rem) !important;
   font-size: var(--step-3);
   font-weight: 800;
   font-variation-settings: 'wdth' 75, 'opsz' 96;
@@ -233,6 +239,11 @@ h1 {
 }
 .nowrap {
   white-space: nowrap;
+}
+.lede-2 {
+  margin-top: 0.6rem !important;
+  font-size: var(--step-0) !important;
+  color: var(--muted) !important;
 }
 .lede {
   max-width: 44ch;
@@ -560,6 +571,13 @@ h2 {
   margin-top: auto;
   padding-top: 1.1rem;
 }
+.tag-go {
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.75;
+}
 .tag-price {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -786,8 +804,17 @@ h2 {
   font-weight: 650;
 }
 
-.outside {
+.dreams {
   padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+.dreams .part-price {
+  color: #ff9aa5;
+}
+.drawer-foot .btn {
+  width: 100%;
+}
+.drawer-foot .links {
+  align-items: center;
 }
 .send p {
   margin-top: 0.6rem;

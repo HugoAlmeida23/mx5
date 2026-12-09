@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { gifts, extras, allGifts, type Gift } from './data/gifts'
-import { useReservations } from './lib/useReservations'
+import { allGifts, dreams, forCar, forMe } from './data/gifts'
 import { CarScene } from './components/CarScene'
 import { Snow } from './components/Snow'
 import { GiftDrawer } from './components/GiftDrawer'
@@ -14,7 +13,7 @@ const prefersReduced = () =>
 function christmasLabel(now = new Date()) {
   const y = now.getMonth() === 11 && now.getDate() > 25 ? now.getFullYear() + 1 : now.getFullYear()
   const target = new Date(y, 11, 25, 0, 0, 0)
-  if (now.getMonth() === 11 && now.getDate() === 25) return 'Hoje é Natal'
+  if (now.getMonth() === 11 && now.getDate() === 25) return 'Feliz Natal, Kika!'
   const ms = target.getTime() - now.getTime()
   const days = Math.ceil(ms / 86_400_000)
   if (days <= 1) {
@@ -33,11 +32,7 @@ function useChristmas() {
   return label
 }
 
-const BUDGETS = [50, 100, 300, 1000]
-
 export default function App() {
-  const res = useReservations()
-  const { isReserved, isMine } = res
   const countdown = useChristmas()
 
   const [openId, setOpenId] = useState<string | null>(null)
@@ -46,9 +41,6 @@ export default function App() {
   const [spinning, setSpinning] = useState(false)
   const [lit, setLit] = useState(false)
   const [party, setParty] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [budget, setBudget] = useState<number | null>(null)
-  const [hideTaken, setHideTaken] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const sceneRef = useRef<HTMLDivElement>(null)
   const toastTimer = useRef<number | undefined>(undefined)
@@ -65,15 +57,18 @@ export default function App() {
     return () => window.clearTimeout(t)
   }, [])
 
-  // Easter egg: escreve "miata" em qualquer sítio da página.
+  // Easter egg: escreve "kika" em qualquer sítio da página.
   useEffect(() => {
     let buffer = ''
     const onKey = (e: KeyboardEvent) => {
       if (e.key.length !== 1) return
       buffer = (buffer + e.key.toLowerCase()).slice(-5)
-      if (buffer === 'miata') {
+      if (buffer.endsWith('kika') || buffer === 'miata') {
         setParty(true)
-        say('Miata is always the answer.')
+        say(buffer === 'miata' ? 'Miata is always the answer.' : 'Olha quem escreveu o nome dela 💛')
+        if (!prefersReduced()) {
+          confetti({ particleCount: 140, spread: 100, origin: { y: 0.4 }, colors: ['#ff5a5f', '#ffc35a', '#fff4e0', '#4cd18f'] })
+        }
         window.setTimeout(() => setParty(false), 4000)
       }
     }
@@ -81,28 +76,17 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [say])
 
-  const top = useMemo(() => allGifts.filter((g) => g.top).sort((a, b) => (a.top ?? 0) - (b.top ?? 0)), [])
-  const rest = useMemo(
-    () =>
-      gifts
-        .filter((g) => !g.top)
-        .filter((g) => !hideTaken || !isReserved(g.id))
-        .sort((a, b) => a.priceMin - b.priceMin),
-    [hideTaken, isReserved],
-  )
+  const top = useMemo(() => forMe.filter((g) => g.top).sort((a, b) => (a.top ?? 0) - (b.top ?? 0)), [])
+  const moreForMe = useMemo(() => forMe.filter((g) => !g.top), [])
+  const car = useMemo(() => [...forCar].sort((a, b) => a.price - b.price), [])
+  const dreamList = useMemo(() => [...dreams].sort((a, b) => a.price - b.price), [])
 
-  const takenCount = allGifts.filter((g) => isReserved(g.id)).length
   const open = allGifts.find((g) => g.id === openId) ?? null
 
+  // Só sorteia prendas "a sério" (não os sonhos caros).
   const spin = () => {
     if (spinning) return
-    const pool = gifts
-      .filter((g) => !isReserved(g.id) && (budget === null || g.priceMin <= budget))
-      .sort((a, b) => a.spot!.x - b.spot!.x)
-    if (!pool.length) {
-      say(budget === null ? 'Já está tudo reservado. Obrigado!' : 'Não há prendas livres neste orçamento. Sobe o valor.')
-      return
-    }
+    const pool = [...forMe, ...forCar].sort((a, b) => a.spot.x - b.spot.x)
     const pick = Math.floor(Math.random() * pool.length)
     if (prefersReduced()) {
       setOpenId(pool[pick].id)
@@ -110,7 +94,7 @@ export default function App() {
     }
     sceneRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     setSpinning(true)
-    const steps = pool.length + pick + (pool.length < 4 ? 6 : 0)
+    const steps = pool.length + pick
     let i = 0
     let delay = 55
     const step = () => {
@@ -120,67 +104,16 @@ export default function App() {
           setSpinning(false)
           setOpenId(pool[pick].id)
           setSpinId(null)
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.55 }, colors: [pool[pick].bulb, '#ffc35a', '#fff4e0'] })
         }, 650)
         return
       }
       i++
-      delay = Math.min(delay * 1.12, 270)
+      delay = Math.min(delay * 1.12, 260)
       window.setTimeout(step, delay)
     }
     window.setTimeout(step, 350)
   }
-
-  const reserve = async (id: string) => {
-    setBusy(true)
-    const ok = await res.reserve(id)
-    setBusy(false)
-    if (!ok) return
-    const g = allGifts.find((x) => x.id === id) as Gift
-    if (!prefersReduced()) {
-      confetti({
-        particleCount: 110,
-        spread: 75,
-        startVelocity: 38,
-        origin: { x: 0.72, y: 0.7 },
-        colors: [g.bulb, '#ffc35a', '#fff4e0', '#c81d3a'],
-        disableForReducedMotion: true,
-      })
-    }
-    say('Reservado. O Hugo não vai saber quem foi.')
-  }
-
-  const cancel = async (id: string) => {
-    setBusy(true)
-    const ok = await res.cancel(id)
-    setBusy(false)
-    if (ok) say('Reserva cancelada. A prenda voltou a ficar livre.')
-  }
-
-  const closeDrawer = useCallback(() => {
-    setOpenId(null)
-    res.clearError()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  const share = async () => {
-    const url = window.location.href.split('#')[0]
-    const text = 'A lista de Natal do MX-5 do Hugo. Escolhe uma prenda e reserva-a para ninguém repetir:'
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Lista de Natal do MX-5', text, url })
-        return
-      } catch {
-        return
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      say('Link copiado.')
-    } catch {
-      say(url)
-    }
-  }
-
 
   return (
     <>
@@ -194,32 +127,28 @@ export default function App() {
             <path d="M12 3 L4 14 h5 l-3 5 h12 l-3 -5 h5 Z" fill="#2f7356" />
             <circle cx="12" cy="3.2" r="1.6" fill="#ffc35a" />
           </svg>
-          Lista de Natal do Hugo
+          Só para a Kika
         </span>
-        <button className="btn btn-small" onClick={share}>
-          Partilhar
-        </button>
+        <span className="bar-note">{countdown}</span>
       </header>
 
       <main>
         <section className="hero">
           <Snow />
           <div className="hero-copy">
-            <p className="countdown">{countdown}</p>
-            <h1>
-              O que o <span className="nowrap">MX-5</span> quer no sapatinho
-            </h1>
+            <h1>Olá, Kika!</h1>
             <p className="lede">
-              Cada luz no carro é uma prenda. Toca numa para ver o que é e reserva-a, para ninguém oferecer a mesma
-              coisa.
+              Sei que “o que queres no Natal?” acaba sempre num “sei lá”. Por isso fiz-te um site. 😄
+            </p>
+            <p className="lede lede-2">
+              Cada luz é uma prenda: as da árvore são para mim, as do carro são para o MX-5. Toca numa e tens logo o
+              link para comprar.
             </p>
           </div>
 
           <div className="scene-wrap" ref={sceneRef}>
             <CarScene
-              gifts={gifts}
-              isReserved={isReserved}
-              isMine={isMine}
+              gifts={allGifts}
               highlight={spinId ?? hoverId}
               lit={lit}
               party={party}
@@ -229,119 +158,53 @@ export default function App() {
 
           <div className="hero-actions">
             <button className="btn btn-primary" onClick={spin} disabled={spinning}>
-              {spinning ? 'A escolher…' : 'Escolhe uma prenda por mim'}
+              {spinning ? 'A escolher…' : 'Não sabes qual? Deixa o carro escolher'}
             </button>
             <a className="btn btn-ghost" href="#lista">
               Ver a lista toda
             </a>
-            <div className="progress" aria-live="polite">
-              <span className="progress-bulbs" aria-hidden="true">
-                {allGifts.map((g) => (
-                  <i key={g.id} style={{ ['--c' as string]: g.bulb }} className={isReserved(g.id) ? 'off' : ''} />
-                ))}
-              </span>
-              <span>
-                {res.mode === 'loading'
-                  ? 'A ver o que já foi reservado…'
-                  : takenCount === 0
-                    ? `${allGifts.length} prendas, nenhuma reservada ainda`
-                    : takenCount === allGifts.length
-                      ? 'Está tudo reservado. Obrigado!'
-                      : `${takenCount} de ${allGifts.length} prendas já têm dono`}
-              </span>
-            </div>
           </div>
         </section>
 
         <section className="block" id="lista">
           <div className="block-head">
-            <h2>Os três que mais quero</h2>
-            <p>Por ordem. Se só fores dar uma coisa, começa por aqui.</p>
+            <h2>As três que eu mais quero</h2>
+            <p>Por ordem. Se só escolheres uma, começa pela primeira 😉</p>
           </div>
-          <TopTags
-            gifts={top}
-            isReserved={isReserved}
-            isMine={isMine}
-            budget={budget}
-            onOpen={setOpenId}
-            onHover={setHoverId}
-          />
-        </section>
-
-        <section className="block">
-          <div className="block-head">
-            <h2>O resto da lista</h2>
-            <p>Do mais barato para o mais caro.</p>
-          </div>
-
-          <div className="controls">
-            <fieldset className="budget">
-              <legend>Quanto queres gastar?</legend>
-              <div className="chips">
-                <button className={`chip${budget === null ? ' is-on' : ''}`} aria-pressed={budget === null} onClick={() => setBudget(null)}>
-                  Qualquer valor
-                </button>
-                {BUDGETS.map((b) => (
-                  <button
-                    key={b}
-                    className={`chip${budget === b ? ' is-on' : ''}`}
-                    aria-pressed={budget === b}
-                    onClick={() => setBudget(b)}
-                  >
-                    Até {b.toLocaleString('pt-PT')} €
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            <label className="toggle">
-              <input type="checkbox" checked={hideTaken} onChange={(e) => setHideTaken(e.target.checked)} />
-              <span>Esconder as que já têm dono</span>
-            </label>
-          </div>
-
-          <PartsList
-            gifts={rest}
-            isReserved={isReserved}
-            isMine={isMine}
-            budget={budget}
-            onOpen={setOpenId}
-            onHover={setHoverId}
-          />
+          <TopTags gifts={top} onOpen={setOpenId} onHover={setHoverId} />
         </section>
 
         <section className="block outside">
           <div className="block-head">
-            <h2>Fora da garagem</h2>
-            <p>Nem tudo tem de ser para o carro.</p>
+            <h2>E mais umas coisinhas</h2>
+            <p>Também penduradas na árvore.</p>
           </div>
-          <Garland
-            gifts={extras.filter((g) => !g.top)}
-            isReserved={isReserved}
-            isMine={isMine}
-            budget={budget}
-            onOpen={setOpenId}
-          />
+          <Garland gifts={moreForMe} onOpen={setOpenId} />
         </section>
 
+        <section className="block">
+          <div className="block-head">
+            <h2>Para o MX-5</h2>
+            <p>Sim, o carro também tem direito a prendas.</p>
+          </div>
+          <PartsList gifts={car} onOpen={setOpenId} onHover={setHoverId} />
+        </section>
+
+        <section className="block dreams">
+          <div className="block-head">
+            <h2>A lista dos sonhos (caros)</h2>
+            <p>Não é para comprares! É só para teres noção de como o teu namorado é caro. 💸</p>
+          </div>
+          <PartsList gifts={dreamList} onOpen={setOpenId} onHover={setHoverId} />
+        </section>
       </main>
 
       <footer className="foot">
-        <p>Feito pelo Hugo, para um MX-5 que dorme à chuva. Bom Natal.</p>
-        {res.mode === 'local' && (
-          <p className="foot-note">As reservas estão a ser guardadas só neste dispositivo.</p>
-        )}
+        <p>Feito pelo Hugo, só para ti. Bom Natal, Kika. 🎄</p>
+        <p className="foot-note">PS: prometo beber menos Monster. 🦷</p>
       </footer>
 
-      <GiftDrawer
-        gift={open}
-        reserved={open ? isReserved(open.id) : false}
-        mine={open ? isMine(open.id) : false}
-        busy={busy}
-        error={res.error}
-        onClose={closeDrawer}
-        onReserve={reserve}
-        onCancel={cancel}
-      />
+      <GiftDrawer gift={open} onClose={() => setOpenId(null)} />
 
       <div className={`toast${toast ? ' is-on' : ''}`} role="status" aria-live="polite">
         {toast}

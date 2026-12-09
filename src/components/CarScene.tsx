@@ -3,8 +3,6 @@ import type { Gift } from '../data/gifts'
 
 interface Props {
   gifts: Gift[]
-  isReserved: (id: string) => boolean
-  isMine: (id: string) => boolean
   /** Prenda em destaque (roleta ou hover na lista) */
   highlight: string | null
   /** Luzes acesas depois da animação de entrada */
@@ -16,6 +14,19 @@ interface Props {
 const VB_W = 800
 const VB_H = 340
 const GROUND = 274
+
+function treeWire(points: { x: number; y: number }[]) {
+  // Fio em ziguezague pela árvore, de cima para baixo
+  const pts = [...points].sort((a, b) => a.y - b.y)
+  if (!pts.length) return ''
+  let d = `M ${pts[0].x} ${pts[0].y - 2}`
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1]
+    const b = pts[i]
+    d += ` Q ${(a.x + b.x) / 2} ${Math.max(a.y, b.y) + 8} ${b.x} ${b.y - 2}`
+  }
+  return d
+}
 
 function wirePath(points: { x: number; y: number }[]) {
   const pts = [{ x: 20, y: 186 }, ...points, { x: 790, y: 196 }]
@@ -50,13 +61,11 @@ function Wheel({ cx }: { cx: number }) {
   )
 }
 
-export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onSelect }: Props) {
+export function CarScene({ gifts, highlight, lit, party, onSelect }: Props) {
   const [hover, setHover] = useState<string | null>(null)
-  const sorted = useMemo(
-    () => gifts.filter((g) => g.spot).sort((a, b) => a.spot!.x - b.spot!.x) as (Gift & { spot: { x: number; y: number } })[],
-    [gifts],
-  )
-  const wire = useMemo(() => wirePath(sorted.map((g) => g.spot)), [sorted])
+  const sorted = useMemo(() => [...gifts].sort((a, b) => a.spot.x - b.spot.x), [gifts])
+  const wire = useMemo(() => wirePath(sorted.filter((g) => !g.tree).map((g) => g.spot)), [sorted])
+  const tWire = useMemo(() => treeWire(sorted.filter((g) => g.tree).map((g) => g.spot)), [sorted])
   const shown = sorted.find((g) => g.id === (hover ?? highlight))
 
   const onKey = (e: KeyboardEvent, id: string) => {
@@ -68,7 +77,7 @@ export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onS
 
   return (
     <div className={`scene${lit ? ' is-lit' : ''}${party ? ' is-party' : ''}`}>
-      <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="group" aria-label="O MX-5 com uma luz de Natal por cada prenda">
+      <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="group" aria-label="O MX-5 e o pinheiro, com uma luz de Natal por cada prenda">
         <defs>
           <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#5a2438" />
@@ -185,13 +194,11 @@ export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onS
           {/* Fio das luzes */}
           <path d={wire} fill="none" stroke="#0a0806" strokeWidth="2.4" />
           <path d={wire} fill="none" stroke="#5c4a3c" strokeWidth="0.8" />
+          <path d={tWire} fill="none" stroke="#0e1f17" strokeWidth="1.8" />
 
           {sorted.map((g, i) => {
-            const reserved = isReserved(g.id)
             const active = (hover ?? highlight) === g.id
-            const cls = ['bulb', reserved ? 'is-off' : '', active ? 'is-active' : '', isMine(g.id) ? 'is-mine' : '']
-              .filter(Boolean)
-              .join(' ')
+            const cls = active ? 'bulb is-active' : 'bulb'
             return (
               <g
                 key={g.id}
@@ -200,7 +207,7 @@ export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onS
                 style={{ ['--c' as string]: g.bulb, ['--i' as string]: i }}
                 role="button"
                 tabIndex={0}
-                aria-label={`${g.title}${reserved ? ', já reservada' : ''}`}
+                aria-label={g.title}
                 onClick={() => onSelect(g.id)}
                 onKeyDown={(e) => onKey(e, g.id)}
                 onMouseEnter={() => setHover(g.id)}
@@ -228,7 +235,7 @@ export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onS
           aria-hidden="true"
         >
           <strong>{shown.title}</strong>
-          <span>{isReserved(shown.id) ? (isMine(shown.id) ? 'Reservada por ti' : 'Já tem dono') : shown.priceLabel}</span>
+          <span>{shown.priceLabel}</span>
         </div>
       )}
     </div>

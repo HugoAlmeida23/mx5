@@ -2,16 +2,13 @@ import type { Gift } from '../data/gifts'
 
 interface Props {
   gifts: Gift[]
-  isReserved: (id: string) => boolean
-  isMine: (id: string) => boolean
-  budget: number | null
   onOpen: (id: string) => void
 }
 
 const TILTS = [2.4, -1.6, 1.1, -2.2, 1.8, -1.2]
 
 /** Etiquetas penduradas numa grinalda. A altura de cada uma segue a curva do fio. */
-export function Garland({ gifts, isReserved, isMine, budget, onOpen }: Props) {
+export function Garland({ gifts, onOpen }: Props) {
   const n = gifts.length
   return (
     <div className="garland">
@@ -23,13 +20,10 @@ export function Garland({ gifts, isReserved, isMine, budget, onOpen }: Props) {
         {gifts.map((g, i) => {
           const t = (i + 0.5) / n
           const y = 10 + 100 * t * (1 - t)
-          const reserved = isReserved(g.id)
-          const mine = isMine(g.id)
-          const over = budget !== null && g.priceMin > budget
           return (
             <li
               key={g.id}
-              className={`tag tag-small${reserved ? ' is-taken' : ''}${over ? ' is-over' : ''}`}
+              className="tag tag-small"
               style={{
                 ['--c' as string]: g.bulb,
                 ['--tilt' as string]: `${TILTS[i % TILTS.length]}deg`,
@@ -42,7 +36,6 @@ export function Garland({ gifts, isReserved, isMine, budget, onOpen }: Props) {
                 <span className="tag-short">{g.short}</span>
                 <span className="tag-foot">
                   <span className="tag-price">{g.priceLabel}</span>
-                  {reserved && <span className={`badge${mine ? ' badge-mine' : ''}`}>{mine ? 'Reservada por ti' : 'Já tem dono'}</span>}
                 </span>
               </button>
             </li>
