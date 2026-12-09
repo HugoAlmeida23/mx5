@@ -95,14 +95,17 @@ export const forMe: Gift[] = [
   {
     id: 'tshirts',
     title: 'T-shirts pretas da Zara',
-    short: 'Básicas, pretas, tamanho M.',
-    why: 'Uso t-shirts pretas básicas quase sempre. Nunca são demais.',
-    buy: ['T-shirt Heavyweight Básica /03 da Zara, cor preta, tamanho M (uma ou duas).'],
+    short: 'Relaxed fit, pretas, tamanho M.',
+    why: 'Uso t-shirts pretas quase sempre, e esta é a que eu quero. Nunca são demais.',
+    buy: ['T-shirt Relaxed Fit Interlock /04 da Zara, cor preta, tamanho M (uma ou duas).'],
     tip: 'Na página escolhe a cor preta e o tamanho M.',
-    priceLabel: '≈ 18 € cada',
-    price: 18,
+    priceLabel: '≈ 23 € cada',
+    price: 23,
     where: [
-      { label: 'Comprar na Zara', url: 'https://www.zara.com/pt/pt/t-shirt-heavyweight-basica--03-p01887410.html' },
+      {
+        label: 'Comprar na Zara',
+        url: 'https://www.zara.com/pt/pt/t-shirt-relaxed-fit-interlock--04-p05584471.html?v1=605254667&v2=2432014',
+      },
     ],
     spot: { x: 512, y: 104 },
     tree: true,
