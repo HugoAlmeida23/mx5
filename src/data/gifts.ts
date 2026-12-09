@@ -67,7 +67,7 @@ export const gifts: Gift[] = [
     short: 'Acabam com os chocalhos e a folga das portas.',
     why: 'As portas do NC ganham folga com os anos e começam a chocalhar em piso irregular. São peças pequenas, mas o carro fica com outro toque ao fechar e a andar.',
     buy: ['Kit de casquilhos de porta em poliuretano para MX-5 NC (as duas portas).'],
-    tip: 'Marcas conhecidas: Jass Performance e Goodwin Racing.',
+    tip: 'Marcas conhecidas: Polybush, Jass Performance e Goodwin Racing. Às vezes têm de ser lixados ligeiramente para encaixar bem.',
     priceMin: 20,
     priceMax: 45,
     priceLabel: '≈ 20–45 €',
