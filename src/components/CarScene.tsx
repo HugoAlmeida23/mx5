@@ -68,10 +68,10 @@ export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onS
       <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="group" aria-label="O MX-5 com uma luz de Natal por cada prenda">
         <defs>
           <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#4a3a30" />
-            <stop offset="0.18" stopColor="#2b211c" />
-            <stop offset="0.6" stopColor="#1b1411" />
-            <stop offset="1" stopColor="#0c0907" />
+            <stop offset="0" stopColor="#5a2438" />
+            <stop offset="0.12" stopColor="#2c121f" />
+            <stop offset="0.5" stopColor="#170a12" />
+            <stop offset="1" stopColor="#080407" />
           </linearGradient>
           <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#9fc4e8" stopOpacity="0.55" />
@@ -95,6 +95,25 @@ export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onS
           <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
             <feGaussianBlur stdDeviation="5" />
           </filter>
+          <pattern id="mica" width="41" height="33" patternUnits="userSpaceOnUse">
+            <circle cx="4.6" cy="4.3" r="0.48" fill="#ff8fab" />
+            <circle cx="9.3" cy="21.1" r="0.53" fill="#ff8fab" />
+            <circle cx="8.7" cy="12.9" r="0.55" fill="#ff8fab" />
+            <circle cx="24.9" cy="6.6" r="0.42" fill="#ff4f7b" />
+            <circle cx="3.9" cy="32.5" r="0.39" fill="#ff8fab" />
+            <circle cx="7.2" cy="30.8" r="0.46" fill="#c22a55" />
+            <circle cx="25.1" cy="30.3" r="0.43" fill="#ff8fab" />
+            <circle cx="0.5" cy="25.4" r="0.49" fill="#c22a55" />
+            <circle cx="3.2" cy="17.6" r="0.57" fill="#ff4f7b" />
+            <circle cx="23.6" cy="29.2" r="0.36" fill="#ff4f7b" />
+            <circle cx="1.3" cy="25.2" r="0.54" fill="#c22a55" />
+            <circle cx="6.5" cy="26.3" r="0.55" fill="#ffb3c4" />
+            <circle cx="36.0" cy="21.9" r="0.35" fill="#ff8fab" />
+            <circle cx="12.7" cy="19.4" r="0.52" fill="#ffb3c4" />
+          </pattern>
+          <clipPath id="bodyclip">
+            <use href="#body-shape" />
+          </clipPath>
           <filter id="beamblur" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="9" />
           </filter>
@@ -132,20 +151,22 @@ export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onS
 
             {/* Carroçaria */}
             <path
+              id="body-shape"
               d="M 58 206 C 56 186 66 172 92 166 L 330 150 C 346 148 360 149 372 151 L 640 149 C 690 149 724 155 738 167 C 746 178 747 197 741 214 L 734 222 L 668 222 A 58 58 0 0 0 552 222 L 248 222 A 58 58 0 0 0 132 222 L 72 222 C 62 220 58 214 58 206 Z"
               fill="url(#paint)"
             />
-            <path d="M 96 168 L 330 153 C 350 151 362 152 374 154 L 640 152 C 688 152 718 157 732 167" fill="none" stroke="#c9a37a" strokeOpacity="0.45" strokeWidth="1.6" />
+            <rect x="50" y="140" width="700" height="90" fill="url(#mica)" opacity="0.22" clipPath="url(#bodyclip)" />
+            <path d="M 96 168 L 330 153 C 350 151 362 152 374 154 L 640 152 C 688 152 718 157 732 167" fill="none" stroke="#e3809d" strokeOpacity="0.38" strokeWidth="1.6" />
             <path d="M 80 196 C 250 190 520 186 742 192" fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="1.2" />
             <path d="M 300 157 C 303 182 303 204 299 221" fill="none" stroke="#000" strokeOpacity="0.55" strokeWidth="1.4" />
             <path d="M 482 155 C 487 178 489 202 487 221" fill="none" stroke="#000" strokeOpacity="0.55" strokeWidth="1.4" />
-            <rect x="448" y="166" width="22" height="4" rx="2" fill="#6e5a4b" />
+            <rect x="448" y="166" width="22" height="4" rx="2" fill="#6b4256" />
 
             {/* Para-brisas e espelho */}
             <path d="M 374 151 L 424 100 L 437 104 L 392 151 Z" fill="url(#glass)" />
-            <path d="M 371 152 L 424 98" stroke="#2b221d" strokeWidth="5" strokeLinecap="round" />
-            <path d="M 382 148 L 398 135 L 413 137 L 406 150 Z" fill="#241c18" />
-            <ellipse cx="408" cy="140" rx="7" ry="10" fill="none" stroke="#3a2f29" strokeWidth="3" transform="rotate(25 408 140)" />
+            <path d="M 371 152 L 424 98" stroke="#2a1520" strokeWidth="5" strokeLinecap="round" />
+            <path d="M 382 148 L 398 135 L 413 137 L 406 150 Z" fill="#24101a" />
+            <ellipse cx="408" cy="140" rx="7" ry="10" fill="none" stroke="#3d2030" strokeWidth="3" transform="rotate(25 408 140)" />
 
             {/* Faróis e farolins */}
             <path className="headlight" d="M 66 182 C 84 170 116 164 146 165 C 128 176 98 184 66 182 Z" />
