@@ -19,7 +19,7 @@ export function Garland({ gifts, isReserved, isMine, budget, onOpen }: Props) {
         <path d="M 0 10 Q 50 110 100 10" fill="none" stroke="#2b5e47" strokeWidth="3.5" vectorEffect="non-scaling-stroke" />
         <path d="M 0 10 Q 50 110 100 10" fill="none" stroke="#3f8a67" strokeWidth="1" strokeDasharray="2 5" vectorEffect="non-scaling-stroke" />
       </svg>
-      <ul className="garland-tags">
+      <ul className="garland-tags" style={{ ['--n' as string]: n }}>
         {gifts.map((g, i) => {
           const t = (i + 0.5) / n
           const y = 10 + 100 * t * (1 - t)

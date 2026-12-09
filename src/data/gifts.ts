@@ -247,22 +247,22 @@ export const extras: Gift[] = [
   {
     id: 'calcas',
     title: 'Calças de ganga',
-    short: 'Umas calças de ganga novas.',
+    short: 'Baggy, tamanho 42.',
     why: 'Calças de ganga fazem sempre falta.',
-    buy: ['Calças de ganga. Pergunta-me o tamanho e o corte antes de comprar.'],
+    buy: ['Calças de ganga com corte baggy, tamanho 42.'],
     priceMin: 40,
     priceMax: 80,
     priceLabel: '≈ 40–80 €',
     tier: 2,
-    where: [{ label: 'Procurar online', url: google('calças de ganga homem') }],
+    where: [{ label: 'Procurar online', url: google('calças de ganga baggy homem') }],
     bulb: BULBS.blue,
   },
   {
     id: 'tshirts',
     title: 'T-shirts pretas da Zara',
-    short: 'Básicas, pretas, da Zara.',
+    short: 'Básicas, pretas, tamanho M.',
     why: 'T-shirts pretas básicas nunca são demais.',
-    buy: ['T-shirts pretas básicas da Zara (uma ou várias). Pergunta-me o tamanho.'],
+    buy: ['T-shirts pretas básicas da Zara, tamanho M (uma ou várias).'],
     tip: 'Dá para várias pessoas oferecerem uma cada. Quem reservar pode combinar com os outros.',
     priceMin: 10,
     priceMax: 20,
@@ -270,19 +270,6 @@ export const extras: Gift[] = [
     tier: 1,
     where: [{ label: 'Zara', url: 'https://www.zara.com/pt/' }],
     bulb: BULBS.white,
-  },
-  {
-    id: 'carteira',
-    title: 'Carteira',
-    short: 'Uma carteira nova.',
-    why: 'É daquelas prendas que se usa todos os dias.',
-    buy: ['Uma carteira de homem. Pergunta-me o estilo se tiveres dúvidas.'],
-    priceMin: 25,
-    priceMax: 60,
-    priceLabel: '≈ 25–60 €',
-    tier: 2,
-    where: [{ label: 'Procurar online', url: google('carteira homem pele') }],
-    bulb: BULBS.amber,
   },
   {
     id: 'leds',
@@ -315,14 +302,3 @@ export const extras: Gift[] = [
 
 export const allGifts: Gift[] = [...gifts, ...extras]
 
-export const car = {
-  name: 'Mazda MX-5 NC1',
-  facts: [
-    { k: 'Modelo', v: 'Mazda MX-5 NC (3.ª geração), fase 1' },
-    { k: 'Ano', v: '2007' },
-    { k: 'Motor', v: '1.8 a gasolina, 126 cv' },
-    { k: 'Cor', v: 'Radiant Ebony' },
-    { k: 'Capota', v: 'Lona (não é a PRHT)' },
-    { k: 'Volante', v: 'À esquerda' },
-  ],
-}

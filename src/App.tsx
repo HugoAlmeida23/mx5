@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { gifts, extras, allGifts, car, type Gift } from './data/gifts'
+import { gifts, extras, allGifts, type Gift } from './data/gifts'
 import { useReservations } from './lib/useReservations'
 import { CarScene } from './components/CarScene'
 import { Snow } from './components/Snow'
@@ -181,10 +181,6 @@ export default function App() {
     }
   }
 
-  const whatsapp = `https://wa.me/?text=${encodeURIComponent(
-    'A lista de Natal do MX-5 do Hugo 🎄 Escolhe uma prenda e reserva-a para ninguém repetir: ' +
-      (typeof window !== 'undefined' ? window.location.href.split('#')[0] : ''),
-  )}`
 
   return (
     <>
@@ -327,37 +323,6 @@ export default function App() {
           />
         </section>
 
-        <section className="block shop">
-          <div className="block-head">
-            <h2>Para quem vai à loja</h2>
-            <p>Mostra isto ao vendedor e ele sabe que peças servem.</p>
-          </div>
-          <dl className="facts">
-            {car.facts.map((f) => (
-              <div key={f.k}>
-                <dt>{f.k}</dt>
-                <dd>{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="shop-note">
-            Na dúvida, pede peças para <strong>Mazda MX-5 NC (2005–2015)</strong>. Se mesmo assim não tiveres a
-            certeza, um vale da loja também é ótimo.
-          </p>
-        </section>
-
-        <section className="block send">
-          <h2>Manda à família</h2>
-          <p>Quanto mais gente usar a lista, menos prendas repetidas.</p>
-          <div className="send-actions">
-            <a className="btn btn-primary" href={whatsapp} target="_blank" rel="noreferrer">
-              Enviar no WhatsApp
-            </a>
-            <button className="btn btn-ghost" onClick={share}>
-              Copiar link
-            </button>
-          </div>
-        </section>
       </main>
 
       <footer className="foot">
