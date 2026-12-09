@@ -15,7 +15,7 @@ Site interativo com a lista de Natal para o meu Mazda MX-5 NC1. Cada luz de Nata
 
 ## Editar as prendas
 
-Está tudo em [`src/data/gifts.ts`](src/data/gifts.ts): título, porquê, o que comprar, preço, links e a posição da luz no carro (`spot`, em coordenadas do desenho 800×340).
+Está tudo em [`src/data/gifts.ts`](src/data/gifts.ts): título, porquê, o que comprar, preço, links e a posição da luz no carro (`spot`, em coordenadas do desenho 800×340). As prendas que não são para o carro estão no array `extras` e aparecem na grinalda “Fora da garagem”.
 
 ## Correr no computador
 

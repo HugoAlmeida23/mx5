@@ -52,9 +52,12 @@ function Wheel({ cx }: { cx: number }) {
 
 export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onSelect }: Props) {
   const [hover, setHover] = useState<string | null>(null)
-  const sorted = useMemo(() => [...gifts].sort((a, b) => a.spot.x - b.spot.x), [gifts])
+  const sorted = useMemo(
+    () => gifts.filter((g) => g.spot).sort((a, b) => a.spot!.x - b.spot!.x) as (Gift & { spot: { x: number; y: number } })[],
+    [gifts],
+  )
   const wire = useMemo(() => wirePath(sorted.map((g) => g.spot)), [sorted])
-  const shown = gifts.find((g) => g.id === (hover ?? highlight))
+  const shown = sorted.find((g) => g.id === (hover ?? highlight))
 
   const onKey = (e: KeyboardEvent, id: string) => {
     if (e.key === 'Enter' || e.key === ' ') {

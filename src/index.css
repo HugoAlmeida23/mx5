@@ -591,6 +591,42 @@ h2 {
   color: #eafff4;
 }
 
+/* Grinalda: prendas fora do carro */
+.garland {
+  position: relative;
+}
+.garland-wire {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: 70px;
+  overflow: visible;
+}
+.garland-tags {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tag-small {
+  margin-top: calc(var(--y) + 2.25rem);
+}
+.tag-small .tag-btn {
+  min-height: 12.5rem;
+  padding: 2.4rem 1.1rem 1.1rem;
+}
+.tag-small .tag-title {
+  margin-top: 0;
+  font-size: 1.12rem;
+}
+.tag-small .tag-short {
+  font-size: 0.9rem;
+}
+
 /* Lista de peças */
 .controls {
   display: flex;
@@ -926,6 +962,19 @@ h2 {
   }
   .facts {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .garland-wire {
+    display: none;
+  }
+  .garland-tags {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 0.5rem;
+  }
+  .tag-small {
+    margin-top: 2.25rem;
+  }
+  .tag-small .tag-btn {
+    min-height: 10rem;
   }
   .progress {
     margin-left: 0;

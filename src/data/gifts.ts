@@ -24,7 +24,8 @@ export interface Gift {
   top?: 1 | 2 | 3
   group?: boolean
   where: { label: string; url: string }[]
-  spot: { x: number; y: number }
+  /** Posição da luz no carro. Só as prendas do carro têm. */
+  spot?: { x: number; y: number }
   bulb: string
 }
 
@@ -240,6 +241,79 @@ export const gifts: Gift[] = [
     bulb: BULBS.amber,
   },
 ]
+
+// Prendas fora do mundo do carro: aparecem penduradas numa grinalda.
+export const extras: Gift[] = [
+  {
+    id: 'calcas',
+    title: 'Calças de ganga',
+    short: 'Umas calças de ganga novas.',
+    why: 'Calças de ganga fazem sempre falta.',
+    buy: ['Calças de ganga. Pergunta-me o tamanho e o corte antes de comprar.'],
+    priceMin: 40,
+    priceMax: 80,
+    priceLabel: '≈ 40–80 €',
+    tier: 2,
+    where: [{ label: 'Procurar online', url: google('calças de ganga homem') }],
+    bulb: BULBS.blue,
+  },
+  {
+    id: 'tshirts',
+    title: 'T-shirts pretas da Zara',
+    short: 'Básicas, pretas, da Zara.',
+    why: 'T-shirts pretas básicas nunca são demais.',
+    buy: ['T-shirts pretas básicas da Zara (uma ou várias). Pergunta-me o tamanho.'],
+    tip: 'Dá para várias pessoas oferecerem uma cada. Quem reservar pode combinar com os outros.',
+    priceMin: 10,
+    priceMax: 20,
+    priceLabel: '≈ 10–20 € cada',
+    tier: 1,
+    where: [{ label: 'Zara', url: 'https://www.zara.com/pt/' }],
+    bulb: BULBS.white,
+  },
+  {
+    id: 'carteira',
+    title: 'Carteira',
+    short: 'Uma carteira nova.',
+    why: 'É daquelas prendas que se usa todos os dias.',
+    buy: ['Uma carteira de homem. Pergunta-me o estilo se tiveres dúvidas.'],
+    priceMin: 25,
+    priceMax: 60,
+    priceLabel: '≈ 25–60 €',
+    tier: 2,
+    where: [{ label: 'Procurar online', url: google('carteira homem pele') }],
+    bulb: BULBS.amber,
+  },
+  {
+    id: 'leds',
+    title: 'Fita de LEDs para o quarto',
+    short: 'Luz ambiente para o quarto, com cores.',
+    why: 'Para dar outro ambiente ao quarto à noite.',
+    buy: ['Fita de LEDs RGB de 5 m ou mais, com comando ou controlo por app (Wi-Fi).'],
+    tip: 'As que se controlam pelo telemóvel são as mais práticas.',
+    priceMin: 20,
+    priceMax: 50,
+    priceLabel: '≈ 20–50 €',
+    tier: 1,
+    where: [{ label: 'Procurar online', url: google('fita LED RGB wifi app 5m quarto') }],
+    bulb: BULBS.green,
+  },
+  {
+    id: 'lego',
+    title: 'LEGO',
+    short: 'Um set de LEGO para montar.',
+    why: 'Montar LEGO é uma ótima forma de desligar a cabeça.',
+    buy: ['Um set de LEGO. Pergunta-me qual antes de comprar.'],
+    priceMin: 30,
+    priceMax: 200,
+    priceLabel: '≈ 30–200 €',
+    tier: 3,
+    where: [{ label: 'LEGO', url: 'https://www.lego.com/pt-pt' }],
+    bulb: BULBS.red,
+  },
+]
+
+export const allGifts: Gift[] = [...gifts, ...extras]
 
 export const car = {
   name: 'Mazda MX-5 NC1',

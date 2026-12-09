@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { gifts, car, type Gift } from './data/gifts'
+import { gifts, extras, allGifts, car, type Gift } from './data/gifts'
 import { useReservations } from './lib/useReservations'
 import { CarScene } from './components/CarScene'
 import { Snow } from './components/Snow'
 import { GiftDrawer } from './components/GiftDrawer'
 import { PartsList, TopTags } from './components/GiftList'
+import { Garland } from './components/Garland'
 
 const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -90,14 +91,14 @@ export default function App() {
     [hideTaken, isReserved],
   )
 
-  const takenCount = gifts.filter((g) => isReserved(g.id)).length
-  const open = gifts.find((g) => g.id === openId) ?? null
+  const takenCount = allGifts.filter((g) => isReserved(g.id)).length
+  const open = allGifts.find((g) => g.id === openId) ?? null
 
   const spin = () => {
     if (spinning) return
     const pool = gifts
       .filter((g) => !isReserved(g.id) && (budget === null || g.priceMin <= budget))
-      .sort((a, b) => a.spot.x - b.spot.x)
+      .sort((a, b) => a.spot!.x - b.spot!.x)
     if (!pool.length) {
       say(budget === null ? 'Já está tudo reservado. Obrigado!' : 'Não há prendas livres neste orçamento. Sobe o valor.')
       return
@@ -134,7 +135,7 @@ export default function App() {
     const ok = await res.reserve(id)
     setBusy(false)
     if (!ok) return
-    const g = gifts.find((x) => x.id === id) as Gift
+    const g = allGifts.find((x) => x.id === id) as Gift
     if (!prefersReduced()) {
       confetti({
         particleCount: 110,
@@ -239,7 +240,7 @@ export default function App() {
             </a>
             <div className="progress" aria-live="polite">
               <span className="progress-bulbs" aria-hidden="true">
-                {gifts.map((g) => (
+                {allGifts.map((g) => (
                   <i key={g.id} style={{ ['--c' as string]: g.bulb }} className={isReserved(g.id) ? 'off' : ''} />
                 ))}
               </span>
@@ -247,10 +248,10 @@ export default function App() {
                 {res.mode === 'loading'
                   ? 'A ver o que já foi reservado…'
                   : takenCount === 0
-                    ? `${gifts.length} prendas, nenhuma reservada ainda`
-                    : takenCount === gifts.length
+                    ? `${allGifts.length} prendas, nenhuma reservada ainda`
+                    : takenCount === allGifts.length
                       ? 'Está tudo reservado. Obrigado!'
-                      : `${takenCount} de ${gifts.length} prendas já têm dono`}
+                      : `${takenCount} de ${allGifts.length} prendas já têm dono`}
               </span>
             </div>
           </div>
@@ -309,6 +310,20 @@ export default function App() {
             budget={budget}
             onOpen={setOpenId}
             onHover={setHoverId}
+          />
+        </section>
+
+        <section className="block outside">
+          <div className="block-head">
+            <h2>Fora da garagem</h2>
+            <p>Nem tudo tem de ser para o carro.</p>
+          </div>
+          <Garland
+            gifts={extras}
+            isReserved={isReserved}
+            isMine={isMine}
+            budget={budget}
+            onOpen={setOpenId}
           />
         </section>
 
