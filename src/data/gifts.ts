@@ -194,7 +194,6 @@ export const forCar: Gift[] = [
     short: 'Impermeabiliza a capota de lona.',
     why: 'O carro dorme à chuva. Com isto a capota fica limpa e a água escorre em vez de entrar.',
     buy: ['Impermeabilizante RENOVO para capotas de lona, garrafa de 500 ml.'],
-    tip: 'É da mesma loja dos tapetes (Mecatechnic), por isso dá para juntar as duas coisas numa encomenda.',
     priceLabel: '≈ 25–40 €',
     price: 32,
     where: [
@@ -205,23 +204,6 @@ export const forCar: Gift[] = [
     ],
     spot: { x: 590, y: 150 },
     bulb: BULBS.green,
-  },
-  {
-    id: 'tapetes',
-    title: 'Tapetes de borracha originais',
-    short: 'Para a alcatifa não sofrer quando entra água.',
-    why: 'Quando chove muito entra água do lado do passageiro. Estes tapetes de borracha são os originais da Mazda para o NC.',
-    buy: ['Par de tapetes de borracha Mazda para MX-5 NC (volante à esquerda), referência NE85-V0-351A.'],
-    priceLabel: '≈ 95 €',
-    price: 95,
-    where: [
-      {
-        label: 'Comprar na Mecatechnic',
-        url: 'https://www.mecatechnic.com/en-GB/p/pair-of-mx5-rubber-mats-for-mazda-mx-5-nc_MX15907',
-      },
-    ],
-    spot: { x: 430, y: 206 },
-    bulb: BULBS.white,
   },
   {
     id: 'ducktail',
