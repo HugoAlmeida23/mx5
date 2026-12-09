@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { Gift } from '../data/gifts'
+import { burstFrom } from '../lib/fx'
+import { Bow } from './GiftList'
 
 interface Props {
   gift: Gift | null
@@ -66,7 +68,10 @@ export function GiftDrawer({ gift, onClose }: Props) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="drawer-head">
-              <span className="drawer-bulb" aria-hidden="true" />
+              <span className="drawer-emoji" aria-hidden="true">
+                {gift.emoji}
+              </span>
+              <Bow className="drawer-bow" />
               <button ref={closeRef} className="icon-btn" onClick={onClose} aria-label="Fechar">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -76,9 +81,10 @@ export function GiftDrawer({ gift, onClose }: Props) {
 
             <h2 id="drawer-title">{gift.title}</h2>
             <p className="drawer-price">{gift.priceLabel}</p>
+            <p className="drawer-quip">{gift.quip}</p>
 
             <section>
-              <h3>Porque quero isto</h3>
+              <h3>Porque quero isto, Kika</h3>
               <p>{gift.why}</p>
             </section>
 
@@ -93,7 +99,13 @@ export function GiftDrawer({ gift, onClose }: Props) {
             </section>
 
             <div className="drawer-foot">
-              <a className="btn btn-primary" href={gift.where[0].url} target="_blank" rel="noreferrer">
+              <a
+                className="btn btn-primary btn-buy"
+                href={gift.where[0].url}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => burstFrom(e.currentTarget, ['💗', '🛍️', '🎀', '✨'], 14)}
+              >
                 {gift.where[0].label}
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                   <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" />

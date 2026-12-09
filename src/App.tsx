@@ -6,6 +6,8 @@ import { Snow } from './components/Snow'
 import { GiftDrawer } from './components/GiftDrawer'
 import { PartsList, TopTags } from './components/GiftList'
 import { Garland } from './components/Garland'
+import { Contract } from './components/Contract'
+import { burst, burstFrom, installHeartTrail } from './lib/fx'
 
 const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -50,6 +52,24 @@ export default function App() {
     window.clearTimeout(toastTimer.current)
     toastTimer.current = window.setTimeout(() => setToast(null), 3600)
   }, [])
+
+  useEffect(() => installHeartTrail(), [])
+
+  const cute = [
+    'Psst… a dentista mais gira do mundo está a ver isto 🦷💗',
+    'Tens um sorriso que devia ser caso de estudo 😁',
+    'Sim, fiz um site inteiro só para ti 🎀',
+    'Prometo lavar os dentes hoje. Juro. 🪥',
+    'Rosa é a cor oficial deste site, claro 🌸',
+  ]
+  const sayCute = () => say(cute[Math.floor(Math.random() * cute.length)])
+
+  const dreamLines = [
+    'Calma! É só para saberes 😅',
+    'Respira fundo… isto é só sonhar 💸',
+    'Não, não precisas de vender um rim 😇',
+    'Vê, mas não compres. Por favor 🙈',
+  ]
 
   // Entrada: o carro chega e as luzes acendem uma a uma.
   useEffect(() => {
@@ -129,14 +149,37 @@ export default function App() {
           </svg>
           Só para a Kika
         </span>
-        <span className="bar-note">{countdown}</span>
+        <button className="bar-note" onClick={sayCute}>
+          {countdown} 🎄
+        </button>
       </header>
 
       <main>
         <section className="hero">
           <Snow />
           <div className="hero-copy">
-            <h1>Olá, Kika!</h1>
+            <h1
+              className="hello"
+              onClick={(e) => {
+                burst(e.clientX, e.clientY, ['💗', '🎀', '💕', '✨'], 14)
+                say('Sim, és tu. A mais fofinha 💗')
+              }}
+            >
+              {'Olá, Kika!'.split('').map((ch, i) => (
+                <span key={i} className="hello-ch" style={{ ['--i' as string]: i }}>
+                  {ch === ' ' ? '\u00a0' : ch}
+                </span>
+              ))}
+            </h1>
+            <button
+              className="dra-pill"
+              onClick={(e) => {
+                burstFrom(e.currentTarget, ['🦷', '✨', '🪥'], 10)
+                say('Abre a boca e diz “aaah” 😁')
+              }}
+            >
+              🦷 para a minha dentista preferida
+            </button>
             <p className="lede">
               Sei que “o que queres no Natal?” acaba sempre num “sei lá”. Por isso fiz-te um site. 😄
             </p>
@@ -158,7 +201,7 @@ export default function App() {
 
           <div className="hero-actions">
             <button className="btn btn-primary" onClick={spin} disabled={spinning}>
-              {spinning ? 'A escolher…' : 'Não sabes qual? Deixa o carro escolher'}
+              {spinning ? 'A escolher…' : 'Não sabes qual? Deixa o carro escolher 🎀'}
             </button>
             <a className="btn btn-ghost" href="#lista">
               Ver a lista toda
@@ -182,6 +225,14 @@ export default function App() {
           <Garland gifts={moreForMe} onOpen={setOpenId} />
         </section>
 
+        <section className="block dentist">
+          <div className="block-head">
+            <h2>Consulta da Dra. Kika</h2>
+            <p>Eu sei, eu sei. Monster e Cola. Vamos resolver isto já.</p>
+          </div>
+          <Contract say={say} />
+        </section>
+
         <section className="block">
           <div className="block-head">
             <h2>Para o MX-5</h2>
@@ -195,13 +246,28 @@ export default function App() {
             <h2>A lista dos sonhos (caros)</h2>
             <p>Não é para comprares! É só para teres noção de como o teu namorado é caro. 💸</p>
           </div>
-          <PartsList gifts={dreamList} onOpen={setOpenId} onHover={setHoverId} />
+          <PartsList
+            gifts={dreamList}
+            onOpen={(id) => {
+              say(dreamLines[Math.floor(Math.random() * dreamLines.length)])
+              setOpenId(id)
+            }}
+            onHover={setHoverId}
+          />
         </section>
       </main>
 
       <footer className="foot">
         <p>Feito pelo Hugo, só para ti. Bom Natal, Kika. 🎄</p>
-        <p className="foot-note">PS: prometo beber menos Monster. 🦷</p>
+        <button
+          className="foot-note link-btn"
+          onClick={(e) => {
+            burstFrom(e.currentTarget, ['🦷', '🚫', '💗'], 10)
+            say('Testemunha: a Dra. Kika 🦷 Fica registado.')
+          }}
+        >
+          PS: prometo beber menos Monster. 🦷
+        </button>
       </footer>
 
       <GiftDrawer gift={open} onClose={() => setOpenId(null)} />

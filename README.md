@@ -10,6 +10,10 @@ A minha lista de Natal, feita como site só para a Kika. Um MX-5 cheio de luzes 
 - “Deixa o carro escolher”: roleta com as luzes que abre uma prenda ao calhas
 - Top 3, grinalda com mais coisinhas, lista para o carro e a lista dos sonhos (caros)
 - Acessível por teclado e com “reduzir movimento” respeitado
+- Tudo cor-de-rosa e coquette: laços, corações na neve e a cada toque
+- Cada cartão tem a sua animação (balança, vira, salta, brilha a arco-íris, carrega a bateria…) e uma frase para a Kika
+- Tocar no carro faz buzinar, tocar na estrela faz girar, tocar no “Olá, Kika!” solta corações
+- Consulta da Dra. Kika: confiscar o Monster e a Cola e carimbar o contrato de bom comportamento dentário
 - Easter eggs: escreve `kika` ou `miata` em qualquer sítio da página
 
 ## Editar as prendas

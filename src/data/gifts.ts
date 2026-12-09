@@ -24,7 +24,30 @@ export interface Gift {
   spot: { x: number; y: number }
   tree?: boolean
   bulb: string
+  /** Emoji que salta quando se toca na prenda */
+  emoji: string
+  /** Bocadinho de conversa para a Kika */
+  quip: string
+  /** Animação própria de cada cartão */
+  fx: Fx
 }
+
+export type Fx =
+  | 'swing'
+  | 'flip'
+  | 'jelly'
+  | 'heartbeat'
+  | 'rainbow'
+  | 'charge'
+  | 'shine'
+  | 'drip'
+  | 'rain'
+  | 'quack'
+  | 'shake'
+  | 'float'
+  | 'spin'
+  | 'bounce'
+  | 'wobble'
 
 export const BULBS = {
   red: '#ff5a5f',
@@ -59,6 +82,9 @@ export const forMe: Gift[] = [
     spot: { x: 478, y: 62 },
     tree: true,
     bulb: BULBS.red,
+    emoji: '🧱',
+    quip: 'Prometo deixar-te montar as rodas 🧱',
+    fx: 'jelly',
   },
   {
     id: 'perfume',
@@ -75,6 +101,9 @@ export const forMe: Gift[] = [
     spot: { x: 500, y: 76 },
     tree: true,
     bulb: BULBS.amber,
+    emoji: '💐',
+    quip: 'Escolhe o cheirinho de que mais gostas em mim 💐',
+    fx: 'heartbeat',
   },
   {
     id: 'calcas',
@@ -95,6 +124,9 @@ export const forMe: Gift[] = [
     spot: { x: 466, y: 96 },
     tree: true,
     bulb: BULBS.blue,
+    emoji: '👖',
+    quip: 'Tamanho 42, não te enganes 😌',
+    fx: 'swing',
   },
   {
     id: 'tshirts',
@@ -115,6 +147,9 @@ export const forMe: Gift[] = [
     spot: { x: 512, y: 104 },
     tree: true,
     bulb: BULBS.white,
+    emoji: '🖤',
+    quip: 'Preta. Sempre preta. Tamanho M 🖤',
+    fx: 'flip',
   },
   {
     id: 'leds',
@@ -133,6 +168,9 @@ export const forMe: Gift[] = [
     spot: { x: 472, y: 122 },
     tree: true,
     bulb: BULBS.green,
+    emoji: '🌈',
+    quip: 'Já vem com o modo rosa configurado 🌸',
+    fx: 'rainbow',
   },
   {
     id: 'powerbank',
@@ -146,6 +184,9 @@ export const forMe: Gift[] = [
     spot: { x: 506, y: 128 },
     tree: true,
     bulb: BULBS.blue,
+    emoji: '🔋',
+    quip: 'Para nunca mais deixar as tuas mensagens sem resposta 🔋',
+    fx: 'charge',
   },
 ]
 
@@ -168,6 +209,9 @@ export const forCar: Gift[] = [
     ],
     spot: { x: 262, y: 150 },
     bulb: BULBS.red,
+    emoji: '💧',
+    quip: 'Peça pequena, problema grande. Tipo uma cárie 🦷',
+    fx: 'drip',
   },
   {
     id: 'ferrugem',
@@ -187,6 +231,9 @@ export const forCar: Gift[] = [
     ],
     spot: { x: 366, y: 168 },
     bulb: BULBS.amber,
+    emoji: '🪥',
+    quip: 'Higiene oral, mas para o carro 🪥',
+    fx: 'shine',
   },
   {
     id: 'capota',
@@ -204,6 +251,9 @@ export const forCar: Gift[] = [
     ],
     spot: { x: 590, y: 150 },
     bulb: BULBS.green,
+    emoji: '☔',
+    quip: 'É tipo verniz de flúor, mas para a capota ✨',
+    fx: 'rain',
   },
   {
     id: 'ducktail',
@@ -217,6 +267,9 @@ export const forCar: Gift[] = [
     where: [{ label: 'Comprar no eBay', url: 'https://www.ebay.com/itm/116940834209' }],
     spot: { x: 712, y: 152 },
     bulb: BULBS.amber,
+    emoji: '🦆',
+    quip: 'Quack quack! 🦆',
+    fx: 'quack',
   },
 ]
 
@@ -234,6 +287,9 @@ export const dreams: Gift[] = [
     where: [{ label: 'Ver como é', url: 'https://www.google.com/search?q=Mazda+MX-5+NC+hardtop+original&tbm=isch' }],
     spot: { x: 560, y: 128 },
     bulb: BULBS.red,
+    emoji: '💸',
+    quip: 'Isto não é para comprares, prometo 😅',
+    fx: 'shake',
   },
   {
     id: 'molas',
@@ -251,6 +307,9 @@ export const dreams: Gift[] = [
     ],
     spot: { x: 200, y: 164 },
     bulb: BULBS.blue,
+    emoji: '🪜',
+    quip: 'Baixar 30 mm. O carro, não as expectativas 😌',
+    fx: 'bounce',
   },
   {
     id: 'jantes',
@@ -264,6 +323,9 @@ export const dreams: Gift[] = [
     where: [{ label: 'Ver ideias de jantes', url: 'https://www.google.com/search?q=MX-5+NC+17+inch+lip+wheels+JDM&tbm=isch' }],
     spot: { x: 152, y: 232 },
     bulb: BULBS.amber,
+    emoji: '✨',
+    quip: 'Brilham quase tanto como os dentes das tuas pacientes ✨',
+    fx: 'spin',
   },
   {
     id: 'pneus',
@@ -276,6 +338,9 @@ export const dreams: Gift[] = [
     where: [{ label: 'Procurar pneus', url: 'https://www.google.com/search?q=pneus+205%2F45+R17+Michelin+Pilot+Sport' }],
     spot: { x: 652, y: 236 },
     bulb: BULBS.white,
+    emoji: '🛞',
+    quip: 'Redondinhos e caros 🛞',
+    fx: 'wobble',
   },
   {
     id: 'carplay',
@@ -288,6 +353,9 @@ export const dreams: Gift[] = [
     where: [{ label: 'Procurar kits CarPlay', url: 'https://www.google.com/search?q=r%C3%A1dio+2+DIN+CarPlay+Mazda+MX-5+NC+moldura' }],
     spot: { x: 404, y: 132 },
     bulb: BULBS.green,
+    emoji: '🎶',
+    quip: 'Para tu escolheres a música no carro 🎶',
+    fx: 'float',
   },
 ]
 

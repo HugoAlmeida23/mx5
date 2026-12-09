@@ -18,7 +18,7 @@ export function Snow() {
     let raf = 0
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
-    type Flake = { x: number; y: number; r: number; s: number; d: number; o: number }
+    type Flake = { x: number; y: number; r: number; s: number; d: number; o: number; h: boolean }
     let flakes: Flake[] = []
 
     const resize = () => {
@@ -36,16 +36,30 @@ export function Snow() {
         s: 0.25 + Math.random() * 0.8,
         d: Math.random() * Math.PI * 2,
         o: 0.35 + Math.random() * 0.55,
+        h: Math.random() < 0.22,
       }))
+    }
+
+    const dot = (f: Flake) => {
+      ctx.beginPath()
+      if (f.h) {
+        const k = f.r * 2.2
+        ctx.fillStyle = '#ff9cc8'
+        ctx.moveTo(f.x, f.y + k * 0.35)
+        ctx.bezierCurveTo(f.x - k, f.y - k * 0.4, f.x - k * 0.4, f.y - k, f.x, f.y - k * 0.35)
+        ctx.bezierCurveTo(f.x + k * 0.4, f.y - k, f.x + k, f.y - k * 0.4, f.x, f.y + k * 0.35)
+      } else {
+        ctx.fillStyle = '#f3f6fa'
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
+      }
+      ctx.fill()
     }
 
     const drawStill = () => {
       ctx.clearRect(0, 0, w, h)
       for (const f of flakes) {
         ctx.globalAlpha = f.o * 0.7
-        ctx.beginPath()
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-        ctx.fill()
+        dot(f)
       }
     }
 
@@ -64,9 +78,7 @@ export function Snow() {
         if (f.x > w + 4) f.x = -4
         if (f.x < -4) f.x = w + 4
         ctx.globalAlpha = f.o
-        ctx.beginPath()
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-        ctx.fill()
+        dot(f)
       }
       raf = requestAnimationFrame(tick)
     }

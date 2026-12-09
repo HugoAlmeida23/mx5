@@ -1,5 +1,6 @@
 import { useMemo, useState, type KeyboardEvent } from 'react'
 import type { Gift } from '../data/gifts'
+import { burst } from '../lib/fx'
 
 interface Props {
   gifts: Gift[]
@@ -63,6 +64,21 @@ function Wheel({ cx }: { cx: number }) {
 
 export function CarScene({ gifts, highlight, lit, party, onSelect }: Props) {
   const [hover, setHover] = useState<string | null>(null)
+  const [beep, setBeep] = useState<string | null>(null)
+  const [starSpin, setStarSpin] = useState(false)
+
+  const honk = (e: { clientX: number; clientY: number }) => {
+    const lines = ['Beep beep! 💕', 'Vrum vrum 🎀', 'Kika, vamos dar uma volta? 🚗', 'O MX-5 diz olá 💗', 'Sem Monster no porta-copos, prometo 🦷']
+    setBeep(lines[Math.floor(Math.random() * lines.length)])
+    burst(e.clientX, e.clientY, ['💗', '💕', '🎀'], 6)
+    window.setTimeout(() => setBeep(null), 1700)
+  }
+  const twinkle = (e: { clientX: number; clientY: number; stopPropagation: () => void }) => {
+    e.stopPropagation()
+    setStarSpin(true)
+    burst(e.clientX, e.clientY, ['✨', '⭐', '💖'], 10)
+    window.setTimeout(() => setStarSpin(false), 900)
+  }
   const sorted = useMemo(() => [...gifts].sort((a, b) => a.spot.x - b.spot.x), [gifts])
   const wire = useMemo(() => wirePath(sorted.filter((g) => !g.tree).map((g) => g.spot)), [sorted])
   const tWire = useMemo(() => treeWire(sorted.filter((g) => g.tree).map((g) => g.spot)), [sorted])
@@ -76,7 +92,7 @@ export function CarScene({ gifts, highlight, lit, party, onSelect }: Props) {
   }
 
   return (
-    <div className={`scene${lit ? ' is-lit' : ''}${party ? ' is-party' : ''}`}>
+    <div className={`scene${lit ? ' is-lit' : ''}${party ? ' is-party' : ''}${beep ? ' is-beep' : ''}`}>
       <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="group" aria-label="O MX-5 e o pinheiro, com uma luz de Natal por cada prenda">
         <defs>
           <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
@@ -137,20 +153,25 @@ export function CarScene({ gifts, highlight, lit, party, onSelect }: Props) {
         <g className="drive">
           <ellipse cx="410" cy={GROUND} rx="370" ry="9" fill="#000" opacity="0.55" filter="url(#soft)" />
 
-          <g id="car-art">
+          <g id="car-art" className="car-art" onClick={honk}>
             {/* Pinheiro no lugar do passageiro */}
             <g className="tree">
               <path d="M 488 86 L 442 140 L 534 140 Z" fill="#1f4d39" />
               <path d="M 488 60 L 450 110 L 526 110 Z" fill="#26604a" />
               <path d="M 488 34 L 460 84 L 516 84 Z" fill="#2f7356" />
-              <path d="M 488 26 l 3 6 l 7 1 l -5 5 l 1 7 l -6 -3 l -6 3 l 1 -7 l -5 -5 l 7 -1 Z" className="star" />
+              <path
+                d="M 488 26 l 3 6 l 7 1 l -5 5 l 1 7 l -6 -3 l -6 3 l 1 -7 l -5 -5 l 7 -1 Z"
+                className={`star${starSpin ? ' is-spin' : ''}`}
+                onClick={twinkle}
+              />
             </g>
 
             {/* Prenda atada à tampa da mala */}
             <g>
-              <rect x="598" y="122" width="52" height="29" rx="3" fill="#c81d3a" />
-              <rect x="619" y="122" width="9" height="29" fill="#f1c56b" />
-              <path d="M 623 122 C 606 104 600 120 623 122 C 646 104 642 120 623 122 Z" fill="none" stroke="#f1c56b" strokeWidth="4" />
+              <rect x="598" y="122" width="52" height="29" rx="3" fill="#ff8fbf" />
+              <rect x="619" y="122" width="9" height="29" fill="#fff0f6" />
+              <path d="M 623 122 C 604 102 598 122 623 122 C 648 102 644 122 623 122 Z" fill="#ffd1e3" stroke="#fff0f6" strokeWidth="2.5" />
+              <circle cx="623" cy="121" r="3.5" fill="#fff0f6" />
             </g>
 
             <path
@@ -178,6 +199,13 @@ export function CarScene({ gifts, highlight, lit, party, onSelect }: Props) {
             <path d="M 374 151 L 424 100 L 437 104 L 392 151 Z" fill="url(#glass)" />
             <path d="M 371 152 L 424 98" stroke="#2a1520" strokeWidth="5" strokeLinecap="round" />
             <path d="M 382 148 L 398 135 L 413 137 L 406 150 Z" fill="#24101a" />
+            <g className="mirror-bow" transform="translate(392 132) scale(.42)">
+              <path d="M32 20 C18 2 2 6 6 20 C2 34 18 38 32 20 Z" fill="#ff8fbf" />
+              <path d="M32 20 C46 2 62 6 58 20 C62 34 46 38 32 20 Z" fill="#ff8fbf" />
+              <path d="M28 22 L20 39 L26 36 L29 40 L31 23 Z" fill="#e0609a" />
+              <path d="M36 22 L44 39 L38 36 L35 40 L33 23 Z" fill="#e0609a" />
+              <ellipse cx="32" cy="20" rx="6" ry="7" fill="#e0609a" />
+            </g>
             <ellipse cx="408" cy="140" rx="7" ry="10" fill="none" stroke="#3d2030" strokeWidth="3" transform="rotate(25 408 140)" />
 
             {/* Faróis e farolins */}
@@ -227,6 +255,12 @@ export function CarScene({ gifts, highlight, lit, party, onSelect }: Props) {
           })}
         </g>
       </svg>
+
+      {beep && (
+        <div className="scene-beep" role="status">
+          {beep}
+        </div>
+      )}
 
       {shown && (
         <div
