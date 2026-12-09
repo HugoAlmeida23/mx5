@@ -298,6 +298,33 @@ export const extras: Gift[] = [
     where: [{ label: 'LEGO', url: 'https://www.lego.com/pt-pt' }],
     bulb: BULBS.red,
   },
+  {
+    id: 'perfume',
+    title: 'Perfume',
+    short: 'Preciso mesmo de um perfume novo.',
+    why: 'Preciso mesmo de perfume. Esta é das que eu ia usar todos os dias.',
+    buy: ['Um perfume de homem (eau de parfum ou eau de toilette). Se não souberes qual, pergunta-me.'],
+    priceMin: 50,
+    priceMax: 120,
+    priceLabel: '≈ 50–120 €',
+    tier: 3,
+    where: [{ label: 'Procurar online', url: google('perfume homem') }],
+    bulb: BULBS.amber,
+  },
+  {
+    id: 'powerbank',
+    title: 'Power bank',
+    short: 'Bateria portátil para o telemóvel.',
+    why: 'Para não ficar sem bateria entre o trabalho, os treinos e as viagens.',
+    buy: ['Power bank de 10.000 a 20.000 mAh com USB-C e carregamento rápido (20 W ou mais).'],
+    tip: 'Para levar no avião, tem de ter menos de 100 Wh. Qualquer uma até 20.000 mAh cumpre.',
+    priceMin: 25,
+    priceMax: 50,
+    priceLabel: '≈ 25–50 €',
+    tier: 1,
+    where: [{ label: 'Procurar online', url: google('power bank 20000mAh USB-C PD') }],
+    bulb: BULBS.blue,
+  },
 ]
 
 export const allGifts: Gift[] = [...gifts, ...extras]
