@@ -191,12 +191,18 @@ export const forCar: Gift[] = [
   {
     id: 'capota',
     title: 'Kit para a capota',
-    short: 'Limpa e impermeabiliza a capota de lona.',
+    short: 'Impermeabiliza a capota de lona.',
     why: 'O carro dorme à chuva. Com isto a capota fica limpa e a água escorre em vez de entrar.',
-    buy: ['Conjunto Colourlock Cabrio Care (limpador + impermeabilizante para capota de tecido).'],
-    priceLabel: '≈ 30–50 €',
-    price: 40,
-    where: [{ label: 'Comprar na Nonpaints', url: 'https://www.nonpaints.com/pt/colourlock-cabrio-care-set' }],
+    buy: ['Impermeabilizante RENOVO para capotas de lona, garrafa de 500 ml.'],
+    tip: 'É da mesma loja dos tapetes (Mecatechnic), por isso dá para juntar as duas coisas numa encomenda.',
+    priceLabel: '≈ 25–40 €',
+    price: 32,
+    where: [
+      {
+        label: 'Comprar na Mecatechnic',
+        url: 'https://www.mecatechnic.com/pt-PT/p/impermeabilizante-renovo-para-topos-de-lona-garrafa-500ml_UC01220',
+      },
+    ],
     spot: { x: 590, y: 150 },
     bulb: BULBS.green,
   },
