@@ -1,0 +1,212 @@
+import { useMemo, useState, type KeyboardEvent } from 'react'
+import type { Gift } from '../data/gifts'
+
+interface Props {
+  gifts: Gift[]
+  isReserved: (id: string) => boolean
+  isMine: (id: string) => boolean
+  /** Prenda em destaque (roleta ou hover na lista) */
+  highlight: string | null
+  /** Luzes acesas depois da animação de entrada */
+  lit: boolean
+  party: boolean
+  onSelect: (id: string) => void
+}
+
+const VB_W = 800
+const VB_H = 340
+const GROUND = 274
+
+function wirePath(points: { x: number; y: number }[]) {
+  const pts = [{ x: 20, y: 186 }, ...points, { x: 790, y: 196 }]
+  let d = `M ${pts[0].x} ${pts[0].y - 2}`
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1]
+    const b = pts[i]
+    const sag = Math.min(22, Math.abs(b.x - a.x) * 0.25 + 6)
+    const cx = (a.x + b.x) / 2
+    const cy = Math.max(a.y, b.y) + sag
+    d += ` Q ${cx} ${cy} ${b.x} ${b.y - 2}`
+  }
+  return d
+}
+
+function Wheel({ cx }: { cx: number }) {
+  return (
+    <g transform={`translate(${cx} 222)`}>
+      <g className="wheel">
+        <circle r="50" fill="#0d0b0a" />
+        <circle r="46" fill="none" stroke="#221d1a" strokeWidth="3" />
+        <circle r="34" fill="#16120f" />
+        <circle r="25" fill="#2c2926" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path key={i} d="M -4 -7 L -7 -32 L 7 -32 L 4 -7 Z" fill="url(#rim)" transform={`rotate(${i * 72})`} />
+        ))}
+        <circle r="33" fill="none" stroke="url(#rim)" strokeWidth="3.5" />
+        <circle r="7" fill="#9a8f86" />
+        <circle r="3" fill="#2a2522" />
+      </g>
+    </g>
+  )
+}
+
+export function CarScene({ gifts, isReserved, isMine, highlight, lit, party, onSelect }: Props) {
+  const [hover, setHover] = useState<string | null>(null)
+  const sorted = useMemo(() => [...gifts].sort((a, b) => a.spot.x - b.spot.x), [gifts])
+  const wire = useMemo(() => wirePath(sorted.map((g) => g.spot)), [sorted])
+  const shown = gifts.find((g) => g.id === (hover ?? highlight))
+
+  const onKey = (e: KeyboardEvent, id: string) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onSelect(id)
+    }
+  }
+
+  return (
+    <div className={`scene${lit ? ' is-lit' : ''}${party ? ' is-party' : ''}`}>
+      <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="group" aria-label="O MX-5 com uma luz de Natal por cada prenda">
+        <defs>
+          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#4a3a30" />
+            <stop offset="0.18" stopColor="#2b211c" />
+            <stop offset="0.6" stopColor="#1b1411" />
+            <stop offset="1" stopColor="#0c0907" />
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#9fc4e8" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#2a3a4a" stopOpacity="0.2" />
+          </linearGradient>
+          <linearGradient id="rim" x1="0" y1="-1" x2="0" y2="1">
+            <stop offset="0" stopColor="#d9d2c8" />
+            <stop offset="1" stopColor="#7d746b" />
+          </linearGradient>
+          <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stopColor="#ffe9b8" stopOpacity="0.4" />
+            <stop offset="1" stopColor="#ffe9b8" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="fade" x1="0" y1={GROUND} x2="0" y2={VB_H} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <mask id="reflect">
+            <rect x="0" y={GROUND} width={VB_W} height={VB_H - GROUND} fill="url(#fade)" />
+          </mask>
+          <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+          <filter id="beamblur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
+          <filter id="soft" x="-20%" y="-200%" width="140%" height="500%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
+
+        <g className="drive">
+          <ellipse cx="410" cy={GROUND} rx="370" ry="9" fill="#000" opacity="0.55" filter="url(#soft)" />
+
+          <g id="car-art">
+            {/* Pinheiro no lugar do passageiro */}
+            <g className="tree">
+              <path d="M 488 86 L 442 140 L 534 140 Z" fill="#1f4d39" />
+              <path d="M 488 60 L 450 110 L 526 110 Z" fill="#26604a" />
+              <path d="M 488 34 L 460 84 L 516 84 Z" fill="#2f7356" />
+              <path d="M 488 26 l 3 6 l 7 1 l -5 5 l 1 7 l -6 -3 l -6 3 l 1 -7 l -5 -5 l 7 -1 Z" className="star" />
+            </g>
+
+            {/* Prenda atada à tampa da mala */}
+            <g>
+              <rect x="598" y="122" width="52" height="29" rx="3" fill="#c81d3a" />
+              <rect x="619" y="122" width="9" height="29" fill="#f1c56b" />
+              <path d="M 623 122 C 606 104 600 120 623 122 C 646 104 642 120 623 122 Z" fill="none" stroke="#f1c56b" strokeWidth="4" />
+            </g>
+
+            <path
+              className="lightbeam"
+              pointerEvents="none"
+              d="M 74 172 L -120 120 L -120 250 L 74 186 Z"
+              fill="url(#beam)"
+              filter="url(#beamblur)"
+            />
+
+            {/* Carroçaria */}
+            <path
+              d="M 58 206 C 56 186 66 172 92 166 L 330 150 C 346 148 360 149 372 151 L 640 149 C 690 149 724 155 738 167 C 746 178 747 197 741 214 L 734 222 L 668 222 A 58 58 0 0 0 552 222 L 248 222 A 58 58 0 0 0 132 222 L 72 222 C 62 220 58 214 58 206 Z"
+              fill="url(#paint)"
+            />
+            <path d="M 96 168 L 330 153 C 350 151 362 152 374 154 L 640 152 C 688 152 718 157 732 167" fill="none" stroke="#c9a37a" strokeOpacity="0.45" strokeWidth="1.6" />
+            <path d="M 80 196 C 250 190 520 186 742 192" fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="1.2" />
+            <path d="M 300 157 C 303 182 303 204 299 221" fill="none" stroke="#000" strokeOpacity="0.55" strokeWidth="1.4" />
+            <path d="M 482 155 C 487 178 489 202 487 221" fill="none" stroke="#000" strokeOpacity="0.55" strokeWidth="1.4" />
+            <rect x="448" y="166" width="22" height="4" rx="2" fill="#6e5a4b" />
+
+            {/* Para-brisas e espelho */}
+            <path d="M 374 151 L 424 100 L 437 104 L 392 151 Z" fill="url(#glass)" />
+            <path d="M 371 152 L 424 98" stroke="#2b221d" strokeWidth="5" strokeLinecap="round" />
+            <path d="M 382 148 L 398 135 L 413 137 L 406 150 Z" fill="#241c18" />
+            <ellipse cx="408" cy="140" rx="7" ry="10" fill="none" stroke="#3a2f29" strokeWidth="3" transform="rotate(25 408 140)" />
+
+            {/* Faróis e farolins */}
+            <path className="headlight" d="M 66 182 C 84 170 116 164 146 165 C 128 176 98 184 66 182 Z" />
+            <path d="M 92 196 L 110 195" stroke="#ffb547" strokeWidth="3.5" strokeLinecap="round" opacity="0.8" />
+            <path className="taillight" d="M 728 166 C 736 170 740 178 741 186 L 731 184 C 730 177 729 171 728 166 Z" />
+
+            <Wheel cx={190} />
+            <Wheel cx={610} />
+          </g>
+
+          <use href="#car-art" transform={`translate(0 ${GROUND * 2}) scale(1 -1)`} mask="url(#reflect)" aria-hidden="true" pointerEvents="none" />
+
+          {/* Fio das luzes */}
+          <path d={wire} fill="none" stroke="#0a0806" strokeWidth="2.4" />
+          <path d={wire} fill="none" stroke="#5c4a3c" strokeWidth="0.8" />
+
+          {sorted.map((g, i) => {
+            const reserved = isReserved(g.id)
+            const active = (hover ?? highlight) === g.id
+            const cls = ['bulb', reserved ? 'is-off' : '', active ? 'is-active' : '', isMine(g.id) ? 'is-mine' : '']
+              .filter(Boolean)
+              .join(' ')
+            return (
+              <g
+                key={g.id}
+                className={cls}
+                transform={`translate(${g.spot.x} ${g.spot.y})`}
+                style={{ ['--c' as string]: g.bulb, ['--i' as string]: i }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${g.title}${reserved ? ', já reservada' : ''}`}
+                onClick={() => onSelect(g.id)}
+                onKeyDown={(e) => onKey(e, g.id)}
+                onMouseEnter={() => setHover(g.id)}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover(g.id)}
+                onBlur={() => setHover(null)}
+              >
+                <circle className="hit" cy="10" r="19" />
+                <g className="bulb-body">
+                  <circle className="halo" cy="12" r="13" filter="url(#glow)" />
+                  <rect x="-3.2" y="-2" width="6.4" height="6" rx="1.2" fill="#2a2420" />
+                  <path className="glass" d="M 0 3.5 C 6.5 4.5 7.5 12.5 0 21 C -7.5 12.5 -6.5 4.5 0 3.5 Z" />
+                  <path d="M -2.2 7.5 C -3.4 10 -3.2 12.5 -2 14.5" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+                </g>
+              </g>
+            )
+          })}
+        </g>
+      </svg>
+
+      {shown && (
+        <div
+          className="scene-tip"
+          style={{ left: `${(shown.spot.x / VB_W) * 100}%`, top: `${(shown.spot.y / VB_H) * 100}%` }}
+          aria-hidden="true"
+        >
+          <strong>{shown.title}</strong>
+          <span>{isReserved(shown.id) ? (isMine(shown.id) ? 'Reservada por ti' : 'Já tem dono') : shown.priceLabel}</span>
+        </div>
+      )}
+    </div>
+  )
+}
