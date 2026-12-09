@@ -48,7 +48,7 @@ export const forMe: Gift[] = [
     tip: 'Na loja oficial o Ferrari custa 64,99 € e acima de 55 € a entrega é grátis.',
     priceLabel: 'até 100 €',
     price: 65,
-    top: 1,
+    top: 3,
     where: [
       { label: 'Ver o Ferrari na loja LEGO', url: 'https://www.lego.com/en-pt/product/ferrari-488-pista-car-42235' },
       {
@@ -69,7 +69,6 @@ export const forMe: Gift[] = [
     tip: 'Vai a uma perfumaria e cheira com calma. O que tu escolheres, eu uso. Se precisares de inspiração, deixei aqui uma lista.',
     priceLabel: '≈ 50–120 €',
     price: 80,
-    top: 2,
     where: [
       { label: 'Ver ideias de perfumes', url: 'https://www.primor.eu/blog/pt/melhores-perfumes-masculinos-para-este-ano/' },
     ],
@@ -86,7 +85,7 @@ export const forMe: Gift[] = [
     tip: 'Na página é só escolher o tamanho 42.',
     priceLabel: '≈ 40–50 €',
     price: 45,
-    top: 3,
+    top: 1,
     where: [
       {
         label: 'Comprar na Zara',
@@ -106,6 +105,7 @@ export const forMe: Gift[] = [
     tip: 'Na página escolhe a cor preta e o tamanho M.',
     priceLabel: '≈ 23 € cada',
     price: 23,
+    top: 2,
     where: [
       {
         label: 'Comprar na Zara',
